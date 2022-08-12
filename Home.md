@@ -1,1 +1,6 @@
-Welcome to the pdf-builder wiki!
+# 简介
+
+`pdf-builder` 是一个抓取网页文档来制作pdf文档的工具，现在的版本是 `2.x` 版，简化了扩展此项目的难度。
+
+整个项目前端使用 `vue3` + `vite`开发，后端部分则作为`vite` 的插件来运行。
+
