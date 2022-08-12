@@ -1,2 +1,2 @@
-- [简介](Home.md)
-- [使用说明](usage.md)
+- [简介](/liuguangw/pdf-builder/wiki)
+- [使用说明](/liuguangw/pdf-builder/wiki/usage)
