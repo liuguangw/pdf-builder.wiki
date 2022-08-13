@@ -10,6 +10,13 @@
 
 ![](images/Snipaste_2022-08-12_18-35-35.png)
 
+### clone项目到本地
+
+```sh
+git clone https://github.com/liuguangw/pdf-builder.git
+cd pdf-builder
+```
+
 ### 安装项目依赖
 
 推荐使用[pnpm](https://pnpm.io/zh/)作为包管理工具，因为它更加节省硬盘空间，还不会出现 `npm` 和 `yarn` 的一些问题。
