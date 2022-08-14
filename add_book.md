@@ -2,60 +2,28 @@
 
 本项目已经附带了几个文档的demo，它们在项目的 `server/projects` 目录下面，每一个文件夹下都对应一个文档。
 
-所以如果需要添加一个新项目，就需要在这个目录下创建一个新文件夹, **<u>文件夹名称就是项目的唯一标识</u>**。
+所以如果需要添加一个新项目，就需要在这个目录下创建一个新文件夹。
 
-### 创建main.js文件
+### 创建config.yml文件
 
-接下来需要在目录下创建一个 `main.js` 文件，用来描述文档信息，以 `kratos` 文档为例
+接下来需要在目录下创建一个 `config.yml` 文件，用来描述文档信息，例如
 
-```javascript
-export default function () {
-    let docURL = "https://go-kratos.dev/docs/";
-    let projectName = "kratos";
-    return {
-        docURL, //文档的URL
-        title: "Kratos 中文文档", //文档名称
-        projectName, //文件夹的名称
-        styles: ["css/style.css"] //页面的css文件
-    };
-}
+```yaml
+title: XXXX 中文文档
+docURL: https://www.example.com/docs/
+# 需要注入的本地css文件
+styles:
+  - css/style1.css
+  - css/style2.css
 ```
+
+这个时候，web界面就能看到这个文档项目。
+
+![Snipaste_2022-08-14_15-33-08](images/Snipaste_2022-08-14_15-33-08.png)
 
 ### 创建fetch.js文件
 
-然后在目录下创建一个 `fetch.js` 文件，也就是需要在浏览器执行的脚本代码，内容可以先留空，以后再编写。
-
-### 将文档加入项目列表
-
-现在虽然完成了基本的配置，但是还没有把 `main.js` 中定义的文档导入到列表中，所以web界面是看不到这个文档项目的。
-
-```javascript
-// 项目的 server/lib/load_book_list.js 文件中定义了所有的文档列表，参考进行修改。
-import kratos from "../projects/kratos/main.js";
-import rustbook from "../projects/rustbook/main.js";
-import viteBook from "../projects/vite/main.js";
-import laravel from "../projects/laravel/main.js";
-import es6Tutorial from "../projects/es6tutorial/main.js";
-import wpfTutorial from "../projects/wpf_tutorial/main.js";
-import goplBook from "../projects/gopl/main.js"
-
-
-/**
- * 加载基本的book信息列表
- *
- * @return {Object[]}
- */
-export default function loadBookList() {
-    return [
-        kratos(), rustbook(), viteBook(), laravel(),
-        es6Tutorial(), wpfTutorial(), goplBook()
-    ]
-}
-```
-
-### fetch.js文件说明
-
-`fetch.js` 是需要在浏览器执行的脚本代码，用于抓取文档信息，并发送给后端接口保存。通常一个文档都会有一个树状的链接目录，在`fetch.js`代码中对应一个菜单项**列表**(menuList)。
+`fetch.js` 是需要在浏览器中(目标文档页)执行的脚本代码，用于抓取文档信息，并发送给后端接口保存。通常一个文档都会有一个树状的链接目录，在`fetch.js`代码中对应一个菜单项**列表**(menuList)。
 
 ```typescript
 // 每个菜单项的typescript类型描述如下
@@ -261,7 +229,7 @@ function parseMenuList(liElementList, menuList) {
     let menuList = [];
     //选择菜单dom节点列表
     let menuNodeList = document.querySelectorAll("*********");
-    //将dom节点转化为menuInfo插入(需要自己实现)
+    //将dom节点转化为menuInfo插入menuList(需要自己实现)
     parseMenuList(menuNodeList, menuList);
     //console.log(menuList)
     //console.log(JSON.stringify(menuList,null,"\t"))

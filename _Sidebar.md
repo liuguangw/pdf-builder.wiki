@@ -6,7 +6,5 @@
     - [执行抓取脚本](/liuguangw/pdf-builder/wiki/usage#执行抓取脚本)
 
  - [添加自定义文档](/liuguangw/pdf-builder/wiki/add_book#添加自定义文档)
-    - [创建main.js文件](/liuguangw/pdf-builder/wiki/add_book#创建mainjs文件)
+    - [创建config.yml文件](/liuguangw/pdf-builder/wiki/add_book#创建config.yml文件)
     - [创建fetch.js文件](/liuguangw/pdf-builder/wiki/add_book#创建fetchjs文件)
-    - [将文档加入项目列表](/liuguangw/pdf-builder/wiki/add_book#将文档加入项目列表)
-    - [fetch.js文件说明](/liuguangw/pdf-builder/wiki/add_book#fetchjs文件说明)
